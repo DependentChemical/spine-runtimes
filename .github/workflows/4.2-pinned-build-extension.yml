@@ -1,0 +1,95 @@
+name: 4.2-pinned-build-extension
+
+# Builds the Spine runtime 4.2 GDExtension against Godot 4.7 for linux, windows,
+# android and web, then publishes the result as a single downloadable .zip in a
+# GitHub release.
+#
+# The Godot 4.7 GDExtension API is only published in the godot-cpp `master`
+# branch, so the Godot API version is pinned explicitly (`api_version=4.7`) when
+# generating the GDExtension bindings.
+
+on:
+  push:
+    branches:
+      - '**'
+    paths:
+      - ".github/workflows/4.2-pinned-build-extension.yml"
+      - ".github/workflows/spine-godot-extension-v4-4.2.yml"
+      - ".github/actions/setup-godot-deps-4/**"
+      - 'spine-godot/**'
+      - 'spine-cpp/**'
+  workflow_dispatch:
+
+env:
+  GODOT_TAG: 4.7.2-stable
+  GODOT_VERSION: 4.7.2.stable
+  GODOT_CPP_API_VERSION: "4.7"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/spine-godot-extension-v4-4.2.yml
+    with:
+      godot_tag: 4.7.2-stable
+      godot_version: 4.7.2.stable
+      godot_cpp_api_version: "4.7"
+      dev: false
+    secrets: inherit
+
+  package-and-release:
+    needs: [build]
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: gdextension-*
+          path: artifacts
+
+      - name: Assemble extension
+        shell: bash
+        run: |
+          set -e
+          mkdir -p package/{windows,linux,android,web}
+          cp spine-godot/spine_godot_extension.gdextension package/
+          cp artifacts/gdextension-windows-$GODOT_TAG/* package/windows/
+          cp artifacts/gdextension-linux-x86_64-$GODOT_TAG/* package/linux/
+          cp artifacts/gdextension-android-$GODOT_TAG/* package/android/
+          cp artifacts/gdextension-web-$GODOT_TAG/* package/web/
+          cd package
+          zip -r "../spine-godot-extension-4.2-$GODOT_TAG.zip" .
+          cd ..
+          ls -l spine-godot-extension-4.2-$GODOT_TAG.zip
+
+      - name: Upload extension zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: spine-godot-extension-4.2-${{ env.GODOT_TAG }}
+          path: spine-godot-extension-4.2-${{ env.GODOT_TAG }}.zip
+
+      - name: Create GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: spine-godot-extension-4.2-${{ env.GODOT_TAG }}
+          ZIP: spine-godot-extension-4.2-${{ env.GODOT_TAG }}.zip
+        run: |
+          set -e
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, replacing the asset."
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" \
+              --title "Spine GDExtension 4.2 for Godot $GODOT_TAG" \
+              --notes "Spine runtime 4.2 GDExtension built against Godot $GODOT_TAG (linux, windows, android, web)."
+          fi

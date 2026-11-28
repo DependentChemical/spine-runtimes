@@ -1,0 +1,36 @@
+name: Build spine-godot GDExtension (All Godot 4.x versions, Spine runtime 4.2)
+
+# Builds the Spine 4.2 GDExtension for every Godot 4.x version listed below.
+# The Godot 4.7+ GDExtension API only ships in the godot-cpp `master` branch,
+# so each matrix entry also pins the Godot API version used to generate the
+# GDExtension bindings.
+
+on:
+  push:
+    branches:
+      - '**'
+    paths:
+      - ".github/workflows/spine-godot-extension-v4-4.2-all.yml"
+      - ".github/workflows/spine-godot-extension-v4-4.2.yml"
+      - ".github/workflows/4.2-pinned-build-extension.yml"
+      - ".github/actions/setup-godot-deps-4/**"
+      - 'spine-godot/**'
+      - 'spine-cpp/**'
+  workflow_dispatch:
+
+jobs:
+  build-versions:
+    strategy:
+      matrix:
+        version:
+          [
+            {"tag": "4.6.3-stable", "version": "4.6.3.stable", "api_version": "4.6", "dev": false},
+            {"tag": "4.7.2-stable", "version": "4.7.2.stable", "api_version": "4.7", "dev": false},
+          ]
+    uses: ./.github/workflows/spine-godot-extension-v4-4.2.yml
+    with:
+      godot_tag: ${{ matrix.version.tag }}
+      godot_version: ${{ matrix.version.version }}
+      godot_cpp_api_version: ${{ matrix.version.api_version }}
+      dev: ${{ matrix.version.dev }}
+    secrets: inherit
