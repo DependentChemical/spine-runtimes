@@ -67,9 +67,11 @@ jobs:
           cp artifacts/gdextension-android-$GODOT_TAG/* package/android/
           cp artifacts/gdextension-web-$GODOT_TAG/* package/web/
           cd package
-          zip -r "../spine-godot-extension-4.2-$GODOT_TAG.zip" .
+          zip -r "../spine-godot-extension-4.2-$GODOT_TAG.zip" \
+            spine_godot_extension.gdextension windows linux android web
           cd ..
           ls -l spine-godot-extension-4.2-$GODOT_TAG.zip
+          unzip -l spine-godot-extension-4.2-$GODOT_TAG.zip
 
       - name: Upload extension zip
         uses: actions/upload-artifact@v4

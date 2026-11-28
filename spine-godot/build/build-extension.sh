@@ -26,7 +26,7 @@ fi
 
 if [ ! -z "${GODOT_CPP_API_VERSION:-}" ]; then
     echo "Godot C++ API version: $GODOT_CPP_API_VERSION"
-    options="$options api_version=$GODOT_CPP_API_VERSION generate_bindings=yes"
+    options="$options api_version=$GODOT_CPP_API_VERSION"
 fi
 
 if [ -z $raw_platform ]; then
