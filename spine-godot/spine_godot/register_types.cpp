@@ -162,6 +162,24 @@ void register_spine_godot_types() {
 #endif
 
 #ifdef SPINE_GODOT_EXTENSION
+#if VERSION_MAJOR > 4 || (VERSION_MAJOR == 4 && VERSION_MINOR >= 7)
+	// Godot 4.7 changed memnew() to return a Ref<> for RefCounted types.
+	Ref<SpineAtlasResourceFormatLoader> atlas_loader_ref = memnew(SpineAtlasResourceFormatLoader);
+	atlas_loader = atlas_loader_ref.ptr();
+	ResourceLoader::get_singleton()->add_resource_format_loader(atlas_loader_ref);
+
+	Ref<SpineAtlasResourceFormatSaver> atlas_saver_ref = memnew(SpineAtlasResourceFormatSaver);
+	atlas_saver = atlas_saver_ref.ptr();
+	ResourceSaver::get_singleton()->add_resource_format_saver(atlas_saver_ref);
+
+	Ref<SpineSkeletonFileResourceFormatLoader> skeleton_file_loader_ref = memnew(SpineSkeletonFileResourceFormatLoader);
+	skeleton_file_loader = skeleton_file_loader_ref.ptr();
+	ResourceLoader::get_singleton()->add_resource_format_loader(skeleton_file_loader_ref);
+
+	Ref<SpineSkeletonFileResourceFormatSaver> skeleton_file_saver_ref = memnew(SpineSkeletonFileResourceFormatSaver);
+	skeleton_file_saver = skeleton_file_saver_ref.ptr();
+	ResourceSaver::get_singleton()->add_resource_format_saver(skeleton_file_saver_ref);
+#else
 	atlas_loader = memnew(SpineAtlasResourceFormatLoader);
 	ResourceLoader::get_singleton()->add_resource_format_loader(atlas_loader);
 
@@ -173,8 +191,27 @@ void register_spine_godot_types() {
 
 	skeleton_file_saver = memnew(SpineSkeletonFileResourceFormatSaver);
 	ResourceSaver::get_singleton()->add_resource_format_saver(skeleton_file_saver);
+#endif
 #else
 #if VERSION_MAJOR > 3
+#if VERSION_MAJOR > 4 || (VERSION_MAJOR == 4 && VERSION_MINOR >= 7)
+	// Godot 4.7 changed memnew() to return a Ref<> for RefCounted types.
+	Ref<SpineAtlasResourceFormatLoader> atlas_loader_ref = memnew(SpineAtlasResourceFormatLoader);
+	atlas_loader = atlas_loader_ref.ptr();
+	ResourceLoader::add_resource_format_loader(atlas_loader_ref);
+
+	Ref<SpineAtlasResourceFormatSaver> atlas_saver_ref = memnew(SpineAtlasResourceFormatSaver);
+	atlas_saver = atlas_saver_ref.ptr();
+	ResourceSaver::add_resource_format_saver(atlas_saver_ref);
+
+	Ref<SpineSkeletonFileResourceFormatLoader> skeleton_file_loader_ref = memnew(SpineSkeletonFileResourceFormatLoader);
+	skeleton_file_loader = skeleton_file_loader_ref.ptr();
+	ResourceLoader::add_resource_format_loader(skeleton_file_loader_ref);
+
+	Ref<SpineSkeletonFileResourceFormatSaver> skeleton_file_saver_ref = memnew(SpineSkeletonFileResourceFormatSaver);
+	skeleton_file_saver = skeleton_file_saver_ref.ptr();
+	ResourceSaver::add_resource_format_saver(skeleton_file_saver_ref);
+#else
 	atlas_loader = memnew(SpineAtlasResourceFormatLoader);
 	ResourceLoader::add_resource_format_loader(atlas_loader);
 
@@ -186,6 +223,7 @@ void register_spine_godot_types() {
 
 	skeleton_file_saver = memnew(SpineSkeletonFileResourceFormatSaver);
 	ResourceSaver::add_resource_format_saver(skeleton_file_saver);
+#endif
 #else
 	atlas_loader = memnew(SpineAtlasResourceFormatLoader);
 	ResourceLoader::add_resource_format_loader(atlas_loader);
