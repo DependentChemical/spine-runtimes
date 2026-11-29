@@ -85,13 +85,15 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: spine-godot-extension-4.2-${{ env.GODOT_TAG }}
           ZIP: spine-godot-extension-4.2-${{ env.GODOT_TAG }}.zip
+          SHA: ${{ github.sha }}
         run: |
           set -e
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release $TAG already exists, replacing the asset."
             gh release upload "$TAG" "$ZIP" --clobber
+            gh release edit "$TAG" --target "$SHA"
           else
-            gh release create "$TAG" "$ZIP" \
+            gh release create "$TAG" "$ZIP" --target "$SHA" \
               --title "Spine GDExtension 4.2 for Godot $GODOT_TAG" \
               --notes "Spine runtime 4.2 GDExtension built against Godot $GODOT_TAG (linux, windows, android, web)."
           fi
