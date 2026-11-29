@@ -1,6 +1,6 @@
 > **Note:** This branch (`4.2-godot-4.7`) pins the **Spine runtime 4.2** and adds GitHub
 > Actions workflows that build the `spine-godot` **GDExtension** against newer Godot 4.x
-> versions (currently **Godot 4.7**) for linux, windows, android and web, and publish the
+> versions (currently **Godot 4.7**) for linux, windows, macos, ios, android and web, and publish the
 > result as a downloadable `.zip` release. See
 > [`.github/workflows/4.2-pinned-build-extension.yml`](.github/workflows/4.2-pinned-build-extension.yml)
 > for the extension-only build, and

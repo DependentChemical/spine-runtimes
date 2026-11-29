@@ -1,8 +1,8 @@
 name: 4.2-pinned-build-extension
 
 # Builds the Spine runtime 4.2 GDExtension against Godot 4.7 for linux, windows,
-# android and web, then publishes the result as a single downloadable .zip in a
-# GitHub release.
+# macos, ios, android and web, then publishes the result as a single downloadable
+# .zip in a GitHub release.
 #
 # The Godot 4.7 GDExtension API is only published in the godot-cpp `master`
 # branch, so the Godot API version is pinned explicitly (`api_version=4.7`) when
@@ -60,15 +60,17 @@ jobs:
         shell: bash
         run: |
           set -e
-          mkdir -p package/{windows,linux,android,web}
+          mkdir -p package/{windows,linux,macos,ios,android,web}
           cp spine-godot/spine_godot_extension.gdextension package/
-          cp artifacts/gdextension-windows-$GODOT_TAG/* package/windows/
-          cp artifacts/gdextension-linux-x86_64-$GODOT_TAG/* package/linux/
-          cp artifacts/gdextension-android-$GODOT_TAG/* package/android/
-          cp artifacts/gdextension-web-$GODOT_TAG/* package/web/
+          cp -r artifacts/gdextension-windows-$GODOT_TAG/* package/windows/
+          cp -r artifacts/gdextension-linux-x86_64-$GODOT_TAG/* package/linux/
+          cp -r artifacts/gdextension-macos-$GODOT_TAG/* package/macos/
+          cp -r artifacts/gdextension-ios-$GODOT_TAG/* package/ios/
+          cp -r artifacts/gdextension-android-$GODOT_TAG/* package/android/
+          cp -r artifacts/gdextension-web-$GODOT_TAG/* package/web/
           cd package
           zip -r "../spine-godot-extension-4.2-$GODOT_TAG.zip" \
-            spine_godot_extension.gdextension windows linux android web
+            spine_godot_extension.gdextension windows linux macos ios android web
           cd ..
           ls -l spine-godot-extension-4.2-$GODOT_TAG.zip
           unzip -l spine-godot-extension-4.2-$GODOT_TAG.zip
@@ -95,5 +97,5 @@ jobs:
           else
             gh release create "$TAG" "$ZIP" --target "$SHA" \
               --title "Spine GDExtension 4.2 for Godot $GODOT_TAG" \
-              --notes "Spine runtime 4.2 GDExtension built against Godot $GODOT_TAG (linux, windows, android, web)."
+              --notes "Spine runtime 4.2 GDExtension built against Godot $GODOT_TAG (linux, windows, macos, ios, android, web)."
           fi
