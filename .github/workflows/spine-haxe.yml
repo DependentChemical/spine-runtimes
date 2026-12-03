@@ -1,9 +1,6 @@
 name: Build spine-haxe
 
 on:
-  push:
-    paths:
-      - 'spine-haxe/**'
   workflow_dispatch:
 
 jobs:

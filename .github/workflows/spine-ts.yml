@@ -1,9 +1,6 @@
 name: Build spine-ts
 
 on:
-  push:
-    paths:
-      - 'spine-ts/**'
   workflow_dispatch:
 
 jobs:

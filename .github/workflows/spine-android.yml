@@ -1,9 +1,6 @@
 name: Build spine-android
 
 on:
-  push:
-    paths:
-      - 'spine-android/**'
   workflow_dispatch:
 
 jobs:

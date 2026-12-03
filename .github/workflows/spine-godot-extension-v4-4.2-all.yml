@@ -6,16 +6,6 @@ name: Build spine-godot GDExtension (All Godot 4.x versions, Spine runtime 4.2)
 # GDExtension bindings.
 
 on:
-  push:
-    branches:
-      - '**'
-    paths:
-      - ".github/workflows/spine-godot-extension-v4-4.2-all.yml"
-      - ".github/workflows/spine-godot-extension-v4-4.2.yml"
-      - ".github/workflows/4.2-pinned-build-extension.yml"
-      - ".github/actions/setup-godot-deps-4/**"
-      - 'spine-godot/**'
-      - 'spine-cpp/**'
   workflow_dispatch:
 
 jobs:

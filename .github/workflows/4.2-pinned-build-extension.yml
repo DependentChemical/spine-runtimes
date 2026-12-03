@@ -9,15 +9,6 @@ name: 4.2-pinned-build-extension
 # generating the GDExtension bindings.
 
 on:
-  push:
-    branches:
-      - '**'
-    paths:
-      - ".github/workflows/4.2-pinned-build-extension.yml"
-      - ".github/workflows/spine-godot-extension-v4-4.2.yml"
-      - ".github/actions/setup-godot-deps-4/**"
-      - 'spine-godot/**'
-      - 'spine-cpp/**'
   workflow_dispatch:
 
 env:

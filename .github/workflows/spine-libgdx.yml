@@ -1,9 +1,6 @@
 name: Build spine-libgdx
 
 on:
-  push:
-    paths:
-      - 'spine-libgdx/**'
   workflow_dispatch:
 
 jobs:
